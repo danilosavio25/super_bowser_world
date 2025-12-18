@@ -32,6 +32,7 @@ export class Preloader extends Scene {
 
         this.load.image('logo', 'logo.png');
         this.load.image('star', 'star.png');
+        this.load.image('scene-1-bg', 'scene-1-bg.png');
 
         this.load.spritesheet('bowser', 'bowser-spritesheet.png', {
             frameWidth: 64,

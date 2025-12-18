@@ -7,7 +7,6 @@ export class Game extends Scene
 {
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
-    gameText: Phaser.GameObjects.Text;
     bowserSprite: BowserSprite | null = null;
     cursors: Phaser.Types.Input.Keyboard.CursorKeys | null = null;
     keys: {
@@ -25,19 +24,15 @@ export class Game extends Scene
     create ()
     {
         this.camera = this.cameras.main;
-        this.camera.setBackgroundColor(0x00ff00);
+        this.camera.setBackgroundColor(0x87CEEB);
 
-        this.background = this.add.image(512, 384, 'background');
-        this.background.setAlpha(0.5);
+        // Display scene-1-bg background, centered to fill the game area
+        this.background = this.add.image(512, 384, 'scene-1-bg');
+        this.background.setDepth(0);
 
-        this.gameText = this.add.text(512, 384, 'Make something fun!\nand share it with us:\nsupport@phaser.io', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        }).setOrigin(0.5).setDepth(100);
-
-        // Create BowserSprite instance
-        this.bowserSprite = new BowserSprite(this, 400, 500);
+        // Create BowserSprite instance at starting position
+        this.bowserSprite = new BowserSprite(this, 200, 600);
+        this.bowserSprite.getSprite().setDepth(10);
 
         // Set up input handling
         if (this.input.keyboard) {
@@ -62,7 +57,7 @@ export class Game extends Scene
             left: this.cursors.left?.isDown ?? false,
             right: this.cursors.right?.isDown ?? false,
             down: this.cursors.down?.isDown ?? false,
-            jump: this.cursors.up?.isDown ?? false,
+            jump: (this.cursors.up?.isDown ?? false) || (this.keys.space?.isDown ?? false),
             attack: this.keys.z?.isDown ?? false,
             fireBreath: this.keys.x?.isDown ?? false,
             run: this.keys.shift?.isDown ?? false
@@ -71,7 +66,22 @@ export class Game extends Scene
         // For now, assume always grounded (will be replaced with physics later)
         const isGrounded = true;
 
-        // Update BowserSprite
+        // Movement speeds
+        const walkSpeed = 4;
+        const runSpeed = 7;
+        const speed = inputState.run ? runSpeed : walkSpeed;
+
+        // Get the sprite for position updates
+        const sprite = this.bowserSprite.getSprite();
+
+        // Apply horizontal movement
+        if (inputState.left) {
+            sprite.x -= speed;
+        } else if (inputState.right) {
+            sprite.x += speed;
+        }
+
+        // Update BowserSprite (handles animations)
         this.bowserSprite.update(inputState, isGrounded);
     }
 
