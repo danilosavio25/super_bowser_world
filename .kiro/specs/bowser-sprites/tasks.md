@@ -1,0 +1,171 @@
+# Implementation Plan
+
+- [-] 1. Set up sprite system foundation
+  - [x] 1.1 Create BowserState enum and animation configuration types
+    - Create `src/game/sprites/BowserTypes.ts` with BowserState enum, BowserAnimationConfig interface, InputState interface
+    - Define all 9 states: IDLE, WALK, RUN, CROUCH, JUMP_RISE, JUMP_FALL, ATTACK, FIRE_BREATH, HIT
+    - _Requirements: 9.1, 9.2_
+  - [ ]* 1.2 Write property test for animation config frame validity
+    - **Property 15: Animation Config Frame Validity**
+    - Generate random animation configs and verify all frame indices are non-negative integers
+    - **Validates: Requirements 9.2, 9.3**
+  - [ ]* 1.3 Write property test for default frame rate
+    - **Property 16: Default Frame Rate**
+    - Generate configs without frameRate and verify default of 10 fps is applied
+    - **Validates: Requirements 10.3**
+
+- [x] 2. Implement animation configuration and validation
+  - [x] 2.1 Create animation configuration constants
+    - Create `src/game/sprites/BowserAnimations.ts` with BOWSER_ANIMATIONS array
+    - Define frame indices, frame rates, and repeat settings for all 9 animations
+    - Implement getDefaultFrameRate() helper function
+    - _Requirements: 9.1, 9.2, 10.1, 10.3_
+  - [x] 2.2 Implement animation config validation function
+    - Create validateAnimationConfig() function to check frame indices are valid
+    - Return validation errors for invalid configurations
+    - _Requirements: 9.3_
+
+- [x] 3. Implement BowserSprite core class
+  - [x] 3.1 Create BowserSprite class with constructor and basic setup
+    - Create `src/game/sprites/BowserSprite.ts`
+    - Implement constructor accepting scene, x, y coordinates
+    - Initialize Phaser sprite and set initial state to IDLE
+    - _Requirements: 1.1, 1.3_
+  - [x] 3.2 Implement state getter and setter methods
+    - Add getState() and setState() methods
+    - Ensure state transitions trigger appropriate animation playback
+    - _Requirements: 1.3_
+  - [ ]* 3.3 Write property test for no input results in idle state
+    - **Property 1: No Input Results in Idle State**
+    - Generate random prior states, call update with empty input, verify idle state
+    - **Validates: Requirements 1.1, 2.4, 3.4, 4.3**
+
+- [x] 4. Implement direction and movement animations
+  - [x] 4.1 Implement setFacingDirection method
+    - Add setFacingDirection() method that sets sprite.flipX
+    - Left direction sets flipX=true, right sets flipX=false
+    - _Requirements: 2.2, 2.3, 3.2_
+  - [ ]* 4.2 Write property test for sprite direction matches movement input
+    - **Property 2: Sprite Direction Matches Movement Input**
+    - Generate random horizontal inputs, verify flipX matches direction
+    - **Validates: Requirements 2.2, 2.3, 3.2**
+  - [x] 4.3 Implement walk state logic in update method
+    - Add logic to detect horizontal movement without run modifier
+    - Transition to WALK state and play walk animation
+    - _Requirements: 2.1_
+  - [ ]* 4.4 Write property test for walk state on horizontal movement
+    - **Property 3: Walk State on Horizontal Movement Without Run**
+    - Generate inputs with left/right active, run inactive, verify walk state
+    - **Validates: Requirements 2.1**
+  - [x] 4.5 Implement run state logic in update method
+    - Add logic to detect horizontal movement with run modifier
+    - Transition to RUN state and play run animation
+    - _Requirements: 3.1_
+  - [ ]* 4.6 Write property test for run state on horizontal movement with run modifier
+    - **Property 4: Run State on Horizontal Movement With Run Modifier**
+    - Generate inputs with left/right and run active, verify run state
+    - **Validates: Requirements 3.1**
+  - [ ]* 4.7 Write property test for run to walk transition
+    - **Property 5: Run to Walk Transition on Run Release**
+    - Start in run state, release run modifier while moving, verify walk state
+    - **Validates: Requirements 3.3**
+
+- [ ] 5. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 6. Implement crouch and jump animations
+  - [x] 6.1 Implement crouch state logic
+    - Add logic to detect down input while grounded
+    - Transition to CROUCH state and play crouch animation
+    - _Requirements: 4.1, 4.2_
+  - [ ]* 6.2 Write property test for crouch state on down input
+    - **Property 6: Crouch State on Down Input**
+    - Generate inputs with down active while grounded, verify crouch state
+    - **Validates: Requirements 4.1, 4.2**
+  - [x] 6.3 Implement jump rise state logic
+    - Add logic to detect jump input while grounded
+    - Transition to JUMP_RISE state and play jump-rise animation
+    - _Requirements: 5.1_
+  - [ ]* 6.4 Write property test for jump rise state on jump input
+    - **Property 7: Jump Rise State on Jump Input**
+    - Generate grounded sprite with jump input, verify jump-rise state
+    - **Validates: Requirements 5.1**
+  - [x] 6.5 Implement jump fall state logic
+    - Add logic to detect descending while airborne
+    - Transition to JUMP_FALL state and play jump-fall animation
+    - _Requirements: 5.2_
+  - [ ]* 6.6 Write property test for jump fall state when descending
+    - **Property 8: Jump Fall State When Descending**
+    - Generate airborne sprite that is descending, verify jump-fall state
+    - **Validates: Requirements 5.2**
+  - [x] 6.7 Implement landing transition logic
+    - Add logic to detect landing (airborne to grounded)
+    - Transition to appropriate state based on current input
+    - _Requirements: 5.3_
+  - [ ]* 6.8 Write property test for landing transition based on input
+    - **Property 9: Landing Transition Based on Input**
+    - Generate airborne sprite becoming grounded with various inputs, verify correct state
+    - **Validates: Requirements 5.3**
+
+- [x] 7. Implement attack and fire breath animations
+  - [x] 7.1 Implement attack state logic
+    - Add logic to detect attack input
+    - Transition to ATTACK state and play attack animation
+    - Set up animation complete callback
+    - _Requirements: 6.1, 6.2_
+  - [ ]* 7.2 Write property test for attack input triggers attack state
+    - **Property 12: Attack Input Triggers Attack State**
+    - Generate non-priority states with attack input, verify attack state
+    - **Validates: Requirements 6.1**
+  - [x] 7.3 Implement fire breath state logic
+    - Add logic to detect fire breath input
+    - Transition to FIRE_BREATH state and play fire-breath animation
+    - Set up animation complete callback
+    - _Requirements: 7.1, 7.2, 7.3_
+  - [ ]* 7.4 Write property test for fire breath input triggers fire breath state
+    - **Property 13: Fire Breath Input Triggers Fire Breath State**
+    - Generate non-priority states with fire breath input, verify fire-breath state
+    - **Validates: Requirements 7.1**
+  - [x] 7.5 Implement priority animation non-interruption logic
+    - Add isPriorityState() helper method
+    - Prevent movement inputs from changing state during priority animations
+    - _Requirements: 6.3, 7.4_
+  - [ ]* 7.6 Write property test for priority animation non-interruption
+    - **Property 10: Priority Animation Non-Interruption**
+    - Generate priority states with movement input, verify no state change
+    - **Validates: Requirements 6.3, 7.4**
+  - [ ]* 7.7 Write property test for priority animation completion transition
+    - **Property 11: Priority Animation Completion Transition**
+    - Simulate animation completion in priority states, verify correct transition
+    - **Validates: Requirements 6.2, 7.3, 8.3**
+
+- [ ] 8. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 9. Implement damage and hit animation
+  - [x] 9.1 Implement takeDamage method
+    - Add takeDamage() method that transitions to HIT state
+    - Play hit animation with flashing effect (tint/alpha)
+    - Set up animation complete callback
+    - _Requirements: 8.1, 8.2, 8.3_
+  - [ ]* 9.2 Write property test for damage triggers hit state with flash
+    - **Property 14: Damage Triggers Hit State with Flash**
+    - Call takeDamage on any state, verify hit state and flash effect applied
+    - **Validates: Requirements 8.1, 8.2**
+
+- [x] 10. Integrate with Preloader and Game scene
+  - [x] 10.1 Add sprite sheet loading to Preloader
+    - Add bowser sprite sheet load call in Preloader.preload()
+    - Configure frame width and height
+    - _Requirements: 9.1_
+  - [x] 10.2 Create animations in Preloader.create()
+    - Register all Bowser animations with Phaser's animation manager
+    - Use BOWSER_ANIMATIONS configuration
+    - _Requirements: 9.2, 10.1, 10.2_
+  - [x] 10.3 Add BowserSprite to Game scene
+    - Instantiate BowserSprite in Game.create()
+    - Wire up input handling to call BowserSprite.update()
+    - _Requirements: 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1_
+
+- [ ] 11. Final Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
