@@ -18,9 +18,9 @@ export class Game extends Scene
 
     // Jump physics
     private velocityY: number = 0;
-    private groundY: number = 600;
-    private gravity: number = 0.8;
-    private jumpForce: number = -15;
+    private groundY: number = 720;  // Floor position near bottom of screen
+    private gravity: number = 1.2;
+    private jumpForce: number = -22;
     private isGrounded: boolean = true;
 
     constructor ()
@@ -33,12 +33,13 @@ export class Game extends Scene
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x87CEEB);
 
-        // Display scene-1-bg background, centered to fill the game area
+        // Display scene-1-bg background, fit to game canvas
         this.background = this.add.image(512, 384, 'scene-1-bg');
+        this.background.setDisplaySize(1024, 768);
         this.background.setDepth(0);
 
         // Create BowserSprite instance at starting position
-        this.bowserSprite = new BowserSprite(this, 200, 600);
+        this.bowserSprite = new BowserSprite(this, 200, 720);
         this.bowserSprite.getSprite().setDepth(10);
 
         // Set up input handling
