@@ -69,60 +69,62 @@ export function validateAnimationConfig(
 /**
  * Animation configurations for all Bowser states
  * Defines frame indices, frame rates, and repeat settings
+ * Spritesheet: 640x256 with 64x64 frames = 10 cols x 4 rows = 40 frames
+ * Row 0: frames 0-9, Row 1: frames 10-19, Row 2: frames 20-29, Row 3: frames 30-39
  */
 export const BOWSER_ANIMATIONS: BowserAnimationConfig[] = [
   {
     key: 'bowser-idle',
-    frames: [0, 1, 2, 3],
+    frames: [0],
     frameRate: 8,
-    repeat: -1  // Loop indefinitely
+    repeat: -1
   },
   {
     key: 'bowser-walk',
-    frames: [4, 5, 6, 7, 8, 9],
+    frames: [1, 2, 3, 4],  // Sequential frames for walk cycle
     frameRate: 10,
-    repeat: -1  // Loop indefinitely
+    repeat: -1
   },
   {
     key: 'bowser-run',
-    frames: [10, 11, 12, 13, 14, 15],
+    frames: [1, 2, 3, 4],  // Same as walk but faster
     frameRate: 14,
-    repeat: -1  // Loop indefinitely
+    repeat: -1
   },
   {
     key: 'bowser-crouch',
-    frames: [16, 17],
+    frames: [5],
     frameRate: 10,
-    repeat: 0  // Play once
+    repeat: 0
   },
   {
     key: 'bowser-jump-rise',
-    frames: [18],
+    frames: [6],
     frameRate: 10,
-    repeat: 0  // Play once (hold frame)
+    repeat: 0
   },
   {
     key: 'bowser-jump-fall',
-    frames: [19],
+    frames: [7],
     frameRate: 10,
-    repeat: 0  // Play once (hold frame)
+    repeat: 0
   },
   {
     key: 'bowser-attack',
-    frames: [20, 21, 22, 23, 24],
+    frames: [10, 11, 12],
     frameRate: 12,
-    repeat: 0  // Play once
+    repeat: 0
   },
   {
     key: 'bowser-fire-breath',
-    frames: [25, 26, 27, 28, 29, 30, 31],
+    frames: [13, 14, 15],
     frameRate: 10,
-    repeat: 0  // Play once
+    repeat: 0
   },
   {
     key: 'bowser-hit',
-    frames: [32, 33, 34],
+    frames: [16],
     frameRate: 10,
-    repeat: 0  // Play once
+    repeat: 0
   }
 ];

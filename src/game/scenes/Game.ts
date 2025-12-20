@@ -16,6 +16,13 @@ export class Game extends Scene
         x?: Phaser.Input.Keyboard.Key;
     } = {};
 
+    // Jump physics
+    private velocityY: number = 0;
+    private groundY: number = 600;
+    private gravity: number = 0.8;
+    private jumpForce: number = -15;
+    private isGrounded: boolean = true;
+
     constructor ()
     {
         super('Game');
@@ -52,6 +59,8 @@ export class Game extends Scene
             return;
         }
 
+        const sprite = this.bowserSprite.getSprite();
+
         // Build input state from keyboard
         const inputState: InputState = {
             left: this.cursors.left?.isDown ?? false,
@@ -63,16 +72,32 @@ export class Game extends Scene
             run: this.keys.shift?.isDown ?? false
         };
 
-        // For now, assume always grounded (will be replaced with physics later)
-        const isGrounded = true;
+        // Jump logic
+        if (inputState.jump && this.isGrounded) {
+            this.velocityY = this.jumpForce;
+            this.isGrounded = false;
+        }
+
+        // Apply gravity
+        if (!this.isGrounded) {
+            this.velocityY += this.gravity;
+            sprite.y += this.velocityY;
+
+            // Check if landed
+            if (sprite.y >= this.groundY) {
+                sprite.y = this.groundY;
+                this.velocityY = 0;
+                this.isGrounded = true;
+            }
+        }
+
+        // Update vertical velocity for animation state
+        this.bowserSprite.setVerticalVelocity(this.velocityY);
 
         // Movement speeds
         const walkSpeed = 4;
         const runSpeed = 7;
         const speed = inputState.run ? runSpeed : walkSpeed;
-
-        // Get the sprite for position updates
-        const sprite = this.bowserSprite.getSprite();
 
         // Apply horizontal movement
         if (inputState.left) {
@@ -82,7 +107,7 @@ export class Game extends Scene
         }
 
         // Update BowserSprite (handles animations)
-        this.bowserSprite.update(inputState, isGrounded);
+        this.bowserSprite.update(inputState, this.isGrounded);
     }
 
     changeScene ()

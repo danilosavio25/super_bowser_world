@@ -30,7 +30,7 @@ export class BowserSprite {
     this.currentState = BowserState.IDLE;
     
     // Play the idle animation if it exists
-    if (this.sprite.anims && this.sprite.anims.exists('bowser-idle')) {
+    if (this.scene.anims.exists('bowser-idle')) {
       this.sprite.play('bowser-idle');
     }
 
@@ -65,7 +65,7 @@ export class BowserSprite {
     
     // Play the corresponding animation
     const animationKey = `bowser-${state}`;
-    if (this.sprite.anims && this.sprite.anims.exists(animationKey)) {
+    if (this.scene.anims.exists(animationKey)) {
       this.sprite.play(animationKey);
     }
   }
