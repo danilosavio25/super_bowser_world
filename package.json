@@ -1,24 +1,19 @@
 {
-    "name": "template-react-ts",
-    "description": "A Phaser 3 TypeScript project template that demonstrates React communication and uses Vite for bundling.",
-    "version": "1.1.0",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/phaserjs/template-react-ts.git"
-    },
-    "author": "Phaser Studio <support@phaser.io> (https://phaser.io/)",
+    "name": "super-bowser-world",
+    "description": "Super Bowser World - A 2D platformer game where Bowser fights to reclaim his kingdom from the villainous Mario.",
+    "version": "1.0.0",
+    "author": "",
     "license": "MIT",
     "licenseUrl": "http://www.opensource.org/licenses/mit-license.php",
-    "bugs": {
-        "url": "https://github.com/phaserjs/template-react-ts/issues"
-    },
-    "homepage": "https://github.com/phaserjs/template-react-ts#readme",
     "keywords": [
         "phaser",
         "phaser3",
         "react",
         "vite",
-        "typescript"
+        "typescript",
+        "game",
+        "platformer",
+        "bowser"
     ],
     "scripts": {
         "dev": "node log.js dev & vite --config vite/config.dev.mjs",

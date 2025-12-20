@@ -141,6 +141,18 @@ export class Preloader extends Scene {
             repeat: 0
         });
 
+        // Fireball projectile animation
+        this.anims.create({
+            key: 'fireball',
+            frames: [
+                { key: 'bowser', frame: 'fire_0' },
+                { key: 'bowser', frame: 'fire_1' },
+                { key: 'bowser', frame: 'fire_2' }
+            ],
+            frameRate: 12,
+            repeat: -1
+        });
+
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
         this.scene.start('MainMenu');
     }

@@ -23,6 +23,10 @@ export class Game extends Scene
     private jumpForce: number = -22;
     private isGrounded: boolean = true;
 
+    // Fireball tracking
+    private fireballs: Phaser.GameObjects.Sprite[] = [];
+    private canShootFire: boolean = true;
+
     constructor ()
     {
         super('Game');
@@ -109,6 +113,47 @@ export class Game extends Scene
 
         // Update BowserSprite (handles animations)
         this.bowserSprite.update(inputState, this.isGrounded);
+
+        // Shoot fireball when fire breath is pressed
+        if (inputState.fireBreath && this.canShootFire) {
+            this.shootFireball();
+            this.canShootFire = false;
+            // Cooldown before next shot
+            this.time.delayedCall(500, () => { this.canShootFire = true; });
+        }
+
+        // Update fireballs
+        this.updateFireballs();
+    }
+
+    shootFireball() {
+        if (!this.bowserSprite) return;
+
+        const bowser = this.bowserSprite.getSprite();
+        const facingLeft = bowser.flipX;
+        const offsetX = facingLeft ? -50 : 50;
+
+        const fireball = this.add.sprite(bowser.x + offsetX, bowser.y - 20, 'bowser', 'fire_0');
+        fireball.setDepth(5);
+        fireball.play('fireball');
+        fireball.flipX = facingLeft;
+        fireball.setData('velocityX', facingLeft ? -10 : 10);
+
+        this.fireballs.push(fireball);
+    }
+
+    updateFireballs() {
+        for (let i = this.fireballs.length - 1; i >= 0; i--) {
+            const fireball = this.fireballs[i];
+            const vx = fireball.getData('velocityX') as number;
+            fireball.x += vx;
+
+            // Remove if off screen
+            if (fireball.x < -100 || fireball.x > 1200) {
+                fireball.destroy();
+                this.fireballs.splice(i, 1);
+            }
+        }
     }
 
     changeScene ()
